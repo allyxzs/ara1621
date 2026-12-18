@@ -1,0 +1,76 @@
+// pagina.ts — trilingual page for ARA 1621 (EN default, PT, ES).
+export const I18N = {
+ "en": {
+  "title": "DNA and Genetics Lab",
+  "subtitle": "Transcribe it, translate it, then cross it — DNA to protein to Punnett square.",
+  "hero": "Double helix ladder",
+  "headline": "Dominant phenotype",
+  "indicators": "Indicators",
+  "details": "Details",
+  "try": "Try your own input",
+  "tryhint": "Paste JSON with dna (A/C/G/T), parent1 and parent2 genotypes like Aa and analyze locally.",
+  "analyze": "Analyze",
+  "limits": "Honest limits: Educational model: it assumes the input is the coding strand, uses the standard code, and treats one gene with complete dominance. Real genetics has introns, regulation, linkage and environment; this is not a diagnostic or ancestry tool and gives no medical advice.",
+  "ok": "Analysis updated.",
+  "err": "Invalid JSON or input values.",
+  "m1": "Sequence length",
+  "m2": "GC content",
+  "m3": "Codons",
+  "m4": "Dominant phenotype",
+  "r1": "mRNA",
+  "r2": "Protein",
+  "r3": "Homozygous dominant",
+  "r4": "Heterozygous",
+  "r5": "Homozygous recessive"
+ },
+ "pt": {
+  "title": "Laboratório de DNA e Genética",
+  "subtitle": "Transcreva, traduza e cruze — do DNA à proteína ao quadro de Punnett.",
+  "hero": "Escada de dupla hélice",
+  "headline": "Fenótipo dominante",
+  "indicators": "Indicadores",
+  "details": "Detalhes",
+  "try": "Teste sua própria entrada",
+  "tryhint": "Cole JSON com dna (A/C/G/T), genótipos parent1 e parent2 como Aa e analise localmente.",
+  "analyze": "Analisar",
+  "limits": "Limites honestos: Modelo educacional: supõe que a entrada é a fita codificante, usa o código padrão e trata um gene com dominância completa. A genética real tem íntrons, regulação, ligação e ambiente; isto não é ferramenta de diagnóstico ou ancestralidade e não dá conselho médico.",
+  "ok": "Análise atualizada.",
+  "err": "JSON ou valores de entrada inválidos.",
+  "m1": "Comprimento da sequência",
+  "m2": "Conteúdo GC",
+  "m3": "Códons",
+  "m4": "Fenótipo dominante",
+  "r1": "mRNA",
+  "r2": "Proteína",
+  "r3": "Homozigoto dominante",
+  "r4": "Heterozigoto",
+  "r5": "Homozigoto recessivo"
+ },
+ "es": {
+  "title": "Laboratorio de ADN y Genética",
+  "subtitle": "Transcríbelo, tradúcelo y crúzalo: del ADN a la proteína al cuadro de Punnett.",
+  "hero": "Escalera de doble hélice",
+  "headline": "Fenotipo dominante",
+  "indicators": "Indicadores",
+  "details": "Detalles",
+  "try": "Prueba tu propia entrada",
+  "tryhint": "Pega JSON con dna (A/C/G/T), genotipos parent1 y parent2 como Aa y analiza localmente.",
+  "analyze": "Analizar",
+  "limits": "Límites honestos: Modelo educativo: supone que la entrada es la hebra codificante, usa el código estándar y trata un gen con dominancia completa. La genética real tiene intrones, regulación, ligamiento y ambiente; esto no es una herramienta de diagnóstico o ascendencia y no da consejo médico.",
+  "ok": "Análisis actualizado.",
+  "err": "JSON o valores de entrada no válidos.",
+  "m1": "Longitud de la secuencia",
+  "m2": "Contenido GC",
+  "m3": "Codones",
+  "m4": "Fenotipo dominante",
+  "r1": "ARNm",
+  "r2": "Proteína",
+  "r3": "Homocigoto dominante",
+  "r4": "Heterocigoto",
+  "r5": "Homocigoto recesivo"
+ }
+} as const;
+const TEMPLATE = "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>ARA 1621 — DNA and Genetics Lab</title>\n<style>\n*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(900px 500px at 12% -10%,#facc1533,transparent),radial-gradient(800px 500px at 110% 110%,#4ade802b,transparent),#070d16;color:#eef6ff}\n.wrap{max-width:1180px;margin:auto;padding:22px}\nheader{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}\n.pill{display:inline-flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;backdrop-filter:blur(12px)}\n.pill button{border:0;border-radius:999px;padding:8px 16px;background:transparent;color:#dbeafe;font-weight:700;cursor:pointer}\n.pill button.on{background:linear-gradient(90deg,#facc15,#4ade80);color:#0b1220}\nh1{font-size:clamp(30px,5vw,52px);margin:18px 0 4px}.sub{color:#a9c3d9;max-width:760px;line-height:1.55}\n.grid{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:18px;margin-top:22px}\n@media(max-width:860px){.grid{grid-template-columns:1fr}}\n.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:22px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.35);min-width:0}\n.motif{width:100%;height:auto;display:block}\n.wall{position:relative;display:flex;height:230px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}\n.wall .band{flex:1}.wall .hot{background:linear-gradient(180deg,#ef4444,#facc15)}\n.wall .slab{background:repeating-linear-gradient(45deg,#334155 0 14px,#1e293b 14px 28px)}\n.wall .cold{background:linear-gradient(180deg,#38bdf8,#1d4ed8)}\n.wall .arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;letter-spacing:38px;color:#fff;text-shadow:0 0 18px #000}\n.cellblob{position:relative;height:300px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 35% 30%,#facc1555,rgba(255,255,255,.06) 65%);border:3px solid #facc15;overflow:hidden}\n.cellblob .org{position:absolute;border-radius:50%;opacity:.92}\n.cellblob .nucleus{left:40%;top:36%;width:74px;height:74px;background:#facc15;box-shadow:inset 0 0 0 14px rgba(0,0,0,.25)}\n.helix{max-height:320px}\n.big{font-size:clamp(44px,7vw,68px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}\n.unit{color:#facc15;font-size:24px;font-weight:700}\n.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}\n.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px;min-width:0}\n.kpi b{font-size:clamp(24px,4vw,34px);display:block;overflow-wrap:anywhere}\n.kpi span{color:#a9c3d9;font-size:13px;text-transform:uppercase;letter-spacing:.06em}\n.row{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);margin-top:10px;border-left:6px solid #facc15}\n.row .note{color:#a9c3d9;flex-basis:100%}\ntextarea{width:100%;min-height:120px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:#050b13;color:#eef6ff;padding:14px;font-family:monospace}\n.btn{border:0;border-radius:999px;padding:12px 24px;font-weight:800;background:linear-gradient(90deg,#facc15,#4ade80);color:#0b1220;cursor:pointer;margin-top:12px}\n.note{color:#93aec4;font-size:14px;line-height:1.55;margin-top:16px}\n</style></head><body><div class=\"wrap\">\n<header><div class=\"pill\"><strong style=\"padding:8px 10px\">ARA 1621</strong></div>\n<nav class=\"pill\" aria-label=\"Language\"><button data-lang=\"en\">EN</button><button data-lang=\"pt\">PT</button><button data-lang=\"es\">ES</button></nav></header>\n<h1 data-i18n=\"title\"></h1><p class=\"sub\" data-i18n=\"subtitle\"></p>\n<div class=\"grid\">\n<section class=\"card\"><h2 data-i18n=\"hero\"></h2><svg class=\"motif helix\" viewBox=\"0 0 320 300\" role=\"img\"><line x1=\"160\" y1=\"10\" x2=\"160\" y2=\"10\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"237\" y1=\"38\" x2=\"83\" y2=\"38\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"250\" y1=\"66\" x2=\"70\" y2=\"66\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"187\" y1=\"94\" x2=\"133\" y2=\"94\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"101\" y1=\"122\" x2=\"219\" y2=\"122\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"65\" y1=\"150\" x2=\"255\" y2=\"150\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"109\" y1=\"178\" x2=\"211\" y2=\"178\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"196\" y1=\"206\" x2=\"124\" y2=\"206\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"252\" y1=\"234\" x2=\"68\" y2=\"234\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"232\" y1=\"262\" x2=\"88\" y2=\"262\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><line x1=\"151\" y1=\"290\" x2=\"169\" y2=\"290\" stroke='#e8f6ff' stroke-width=\"5\" opacity=\".55\"/><polyline points=\"160,10 182,17 204,24 222,31 237,38 248,45 254,52 255,59 250,66 240,73 225,80 207,87 187,94 164,101 142,108 120,115 101,122 85,129 74,136 67,143 65,150 69,157 78,164 91,171 109,178 129,185 151,192 174,199 196,206 215,213 232,220 245,227 252,234 255,241 252,248 244,255 232,262 215,269 195,276 173,283 151,290\" fill=\"none\" stroke='#facc15' stroke-width=\"9\" stroke-linecap=\"round\"/><polyline points=\"160,10 138,17 116,24 98,31 83,38 72,45 66,52 65,59 70,66 80,73 95,80 113,87 133,94 156,101 178,108 200,115 219,122 235,129 246,136 253,143 255,150 251,157 242,164 229,171 211,178 191,185 169,192 146,199 124,206 105,213 88,220 75,227 68,234 65,241 68,248 76,255 88,262 105,269 125,276 147,283 169,290\" fill=\"none\" stroke='#4ade80' stroke-width=\"9\" stroke-linecap=\"round\"/></svg>\n<p class=\"note\" data-i18n=\"headline\"></p>\n<div class=\"big\"><span id=\"headline\">–</span> <span class=\"unit\" id=\"headline-unit\"></span></div></section>\n<section class=\"card\"><h2 data-i18n=\"indicators\"></h2><div class=\"kpis\" id=\"kpis\"></div>\n<h2 data-i18n=\"details\"></h2><div id=\"rows\"></div></section>\n</div>\n<section class=\"card\" style=\"margin-top:18px\"><h2 data-i18n=\"try\"></h2><p class=\"note\" data-i18n=\"tryhint\"></p>\n<textarea id=\"input\"></textarea><br><button class=\"btn\" id=\"run\" data-i18n=\"analyze\"></button>\n<p id=\"msg\" class=\"note\"></p></section>\n<p class=\"note\" data-i18n=\"limits\"></p>\n</div>\n<script>\nconst I18N=__I18N_JSON__;\nlet lang=localStorage.getItem(\"ara1621-lang\")||\"en\"; if(!I18N[lang])lang=\"en\";\nlet data=null;\nfunction fmt(v){if(typeof v!==\"number\")return String(v);\n return v.toLocaleString(lang===\"pt\"?\"pt-BR\":lang,{maximumFractionDigits:2});}\nfunction apply(){document.documentElement.lang=lang===\"pt\"?\"pt-BR\":lang;\n document.querySelectorAll(\"[data-i18n]\").forEach(e=>e.textContent=I18N[lang][e.dataset.i18n]||e.dataset.i18n);\n document.querySelectorAll(\"[data-lang]\").forEach(b=>b.classList.toggle(\"on\",b.dataset.lang===lang));\n if(data)render();}\nfunction render(){const t=I18N[lang];\n document.getElementById(\"headline\").textContent=fmt(data.headline);\n document.getElementById(\"headline-unit\").textContent=data.headline_unit||\"\";\n document.getElementById(\"kpis\").innerHTML=data.metrics.map(m=>\n  '<div class=\"kpi\"><span>'+(t[m.id]||m.id)+'</span><b>'+fmt(m.value)+' <small>'+(m.unit||\"\")+'</small></b></div>').join(\"\");\n document.getElementById(\"rows\").innerHTML=data.rows.map(r=>\n  '<div class=\"row\"><strong>'+(t[r.id]||r.id)+'</strong><span>'+(r.value_key?(t[r.value_key]||r.value):fmt(r.value))+' '+(r.unit||\"\")+'</span>'+\n  (r.note_id?'<span class=\"note\">'+(t[r.note_id]||\"\")+'</span>':\"\")+'</div>').join(\"\");}\ndocument.querySelectorAll(\"[data-lang]\").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(\"ara1621-lang\",lang);apply();});\ndocument.getElementById(\"run\").onclick=async()=>{try{const r=await fetch(\"/api/analyze\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:document.getElementById(\"input\").value});\n if(!r.ok)throw 0; data=await r.json(); render(); document.getElementById(\"msg\").textContent=I18N[lang].ok;}\n catch(e){document.getElementById(\"msg\").textContent=I18N[lang].err;}};\nfetch(\"/api/demo\").then(r=>r.json()).then(d=>{data=d;apply();});\ndocument.getElementById(\"input\").value=JSON.stringify({\"dna\": \"ATGGCTTACGGTTAA\", \"parent1\": \"Aa\", \"parent2\": \"Aa\"},null,2);\napply();\n</script></body></html>";
+export function paginaHtml(): string {
+  return TEMPLATE.replace("__I18N_JSON__", JSON.stringify(I18N));
+}
